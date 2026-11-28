@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>良明檢驗所</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="良明檢驗所：血液、尿液、糞便常見檢驗項目與數值意義的衛教說明。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 檢驗報告單的語彙——頁首像報告抬頭，項目以「參考值」條碼標籤呈現，三類檢體各有一個管色 */
+:root{
+  --bg:#f5f8f9; --surface:#ffffff; --ink:#14232b; --muted:#566872; --line:#d9e3e7;
+  --accent:#0f6b6f;
+  --blood:#b3263a; --urine:#b07a00; --stool:#7a5230;
+  --tint-blood:#fbecee; --tint-urine:#fbf3df; --tint-stool:#f4ece4;
+  --up:#b3263a; --down:#1f5fa8;
+  --f-display:"Noto Serif TC","Songti TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e171b; --surface:#152227; --ink:#e3ecef; --muted:#93a6ae; --line:#26373e;
+  --accent:#4fb8b9; --blood:#ef6b7c; --urine:#e2b23f; --stool:#c99a6e;
+  --tint-blood:#2a1a1e; --tint-urine:#2a2416; --tint-stool:#272019;
+  --up:#ef6b7c; --down:#79aef0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e171b; --surface:#152227; --ink:#e3ecef; --muted:#93a6ae; --line:#26373e;
+  --accent:#4fb8b9; --blood:#ef6b7c; --urine:#e2b23f; --stool:#c99a6e;
+  --tint-blood:#2a1a1e; --tint-urine:#2a2416; --tint-stool:#272019;
+  --up:#ef6b7c; --down:#79aef0; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+.masthead{border-bottom:1px solid var(--line);background:var(--surface)}
+.masthead .wrap{padding-block:2.5rem 2rem;display:grid;gap:1.5rem;grid-template-columns:1fr auto;align-items:end}
+.brand small{display:block;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand h1{font-family:var(--f-display);font-weight:900;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin:.2rem 0 .6rem;letter-spacing:.04em}
+.brand p{margin:0;max-width:38em;color:var(--muted)}
+.tubes{display:flex;gap:.5rem;align-items:flex-end}
+.tube{width:22px;border-radius:4px 4px 11px 11px;border:1.5px solid var(--line);background:var(--surface);position:relative;overflow:hidden}
+.tube::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--fill);background:var(--c)}
+.tube::before{content:"";position:absolute;left:-1.5px;right:-1.5px;top:-1.5px;height:12px;background:var(--cap);border-radius:3px 3px 0 0}
+@media (max-width:620px){.masthead .wrap{grid-template-columns:1fr}.tubes{display:none}}
+
+/* controls */
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.controls .wrap{padding-block:.8rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.tab{font:inherit;font-size:.95rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.35rem .9rem;border-radius:999px;cursor:pointer;display:inline-flex;gap:.45rem;align-items:center}
+.tab .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent))}
+.tab[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.search{flex:1 1 220px;min-width:0;font:inherit;font-size:.95rem;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+
+/* intro note */
+.prep{padding-block:2rem 0}
+.prep h2,.sec h2{font-family:var(--f-display);font-weight:600;font-size:1.6rem;margin:0;text-wrap:balance}
+.prep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.prep-grid div{border-top:3px solid var(--c);padding-top:.6rem}
+.prep-grid h3{margin:0 0 .2rem;font-size:1rem}
+.prep-grid p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* sections */
+.sec{padding-block:2.5rem 0}
+.sec-head{display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--c);padding-bottom:.5rem}
+.sec-head .code{font-family:var(--f-mono);font-size:.8rem;color:var(--c);letter-spacing:.1em}
+.sec-head p{margin:0;color:var(--muted);font-size:.93rem;flex-basis:100%}
+.group{margin-top:1.6rem}
+.group h3{font-size:.82rem;letter-spacing:.12em;color:var(--muted);margin:0 0 .7rem;font-weight:700}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.item h4{margin:0;font-size:1.05rem;line-height:1.4}
+.item h4 .abbr{font-family:var(--f-mono);font-weight:500;font-size:.82rem;color:var(--muted);margin-left:.35rem}
+.ref{font-family:var(--f-mono);font-size:.82rem;background:var(--tint);color:var(--ink);padding:.25rem .55rem;border-radius:3px;align-self:flex-start;font-variant-numeric:tabular-nums;border-left:3px solid var(--c)}
+.ref b{font-weight:500;color:var(--muted);margin-right:.4rem;font-family:var(--f-body)}
+.item p{margin:0;font-size:.93rem}
+.dir{display:grid;grid-template-columns:auto 1fr;gap:.2rem .5rem;font-size:.9rem;color:var(--muted)}
+.dir dt{font-weight:700;font-family:var(--f-mono)}
+.dir dt.up{color:var(--up)} .dir dt.down{color:var(--down)}
+.dir dd{margin:0}
+.empty{padding:3rem 0;color:var(--muted);text-align:center}
+
+footer{margin-top:3.5rem;border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-block:1.8rem;color:var(--muted);font-size:.88rem;display:grid;gap:.4rem}
+footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <small>Liang Ming Clinical Laboratory · 衛教專區</small>
+      <h1>良明檢驗所</h1>
+      <p>拿到檢驗報告，看不懂上面的英文縮寫和數字？這裡整理了血液、尿液、糞便最常見的檢驗項目，說明每一項在檢查什麼、數值偏高或偏低通常代表什麼。</p>
+    </div>
+    <div class="tubes" aria-hidden="true">
+      <span class="tube" style="height:96px;--fill:70%;--c:var(--blood);--cap:#7b2a8c"></span>
+      <span class="tube" style="height:96px;--fill:55%;--c:var(--blood);--cap:#6b7b86"></span>
+      <span class="tube" style="height:80px;--fill:62%;--c:var(--urine);--cap:var(--urine)"></span>
+      <span class="tube" style="height:64px;--fill:40%;--c:var(--stool);--cap:var(--stool)"></span>
+    </div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="篩選檢驗項目">
+  <div class="wrap">
+    <button class="tab" id="tab-all" data-cat="all" aria-pressed="true">全部</button>
+    <button class="tab" id="tab-blood" data-cat="blood" aria-pressed="false" style="--c:var(--blood)"><span class="dot"></span>血液</button>
+    <button class="tab" id="tab-urine" data-cat="urine" aria-pressed="false" style="--c:var(--urine)"><span class="dot"></span>尿液</button>
+    <button class="tab" id="tab-stool" data-cat="stool" aria-pressed="false" style="--c:var(--stool)"><span class="dot"></span>糞便</button>
+    <input class="search" id="search" type="search" placeholder="搜尋項目，例如：GPT、血糖、潛血" aria-label="搜尋檢驗項目">
+  </div>
+</nav>
+
+<main>
+  <section class="prep wrap">
+    <h2>檢驗前須知</h2>
+    <div class="prep-grid">
+      <div style="--c:var(--blood)"><h3>抽血</h3><p>空腹血糖、血脂需禁食 8–12 小時，可喝少量白開水。前一晚避免飲酒與高油飲食，常用藥物請先詢問醫師是否照常服用。</p></div>
+      <div style="--c:var(--urine)"><h3>驗尿</h3><p>以清晨第一次尿液最準確。先清潔外陰部，排掉前段尿，收集「中段尿」約半杯。女性生理期間建議延後檢驗。</p></div>
+      <div style="--c:var(--stool)"><h3>驗糞便</h3><p>用採便棒刮取糞便表面多處，避免沾到馬桶水或尿液。採檢後盡快送回，無法立即送達請冷藏，勿冷凍。</p></div>
+    </div>
+  </section>
+
+  <div id="list"></div>
+  <p class="empty wrap" id="empty" hidden>找不到符合的項目，換個關鍵字試試。</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>良明檢驗所</strong>　衛教資訊</span>
+    <span>本頁參考值為成人一般範圍，實際依各檢驗所儀器、試劑及個人年齡、性別、懷孕狀態而異，請以報告上標示的參考值為準。</span>
+    <span>單一數值異常不等於生病，檢驗結果需由醫師綜合症狀、病史與其他檢查判讀。本頁內容僅供衛教參考，不能取代醫療診斷。</span>
+  </div>
+</footer>
+
+<script>
+const CATS={
+  blood:{name:"血液檢查",code:"BLOOD",desc:"從手臂靜脈抽血，可了解血球、代謝、肝腎功能、內分泌與發炎狀態，是健康檢查的主體。"},
+  urine:{name:"尿液檢查",code:"URINE",desc:"尿液是腎臟過濾血液後的產物，能反映腎臟、泌尿道，以及糖尿病、肝膽等全身性問題。"},
+  stool:{name:"糞便檢查",code:"STOOL",desc:"可篩檢腸胃道出血、感染與寄生蟲，其中糞便潛血是大腸癌篩檢的重要工具。"}
+};
+// [類別, 分組, 名稱, 縮寫, 參考值, 說明, 偏高, 偏低]
+const D=[
+["blood","血液常規 CBC","白血球","WBC","4.0–10.0 ×10³/µL","負責對抗感染的免疫細胞總數。","細菌感染、發炎、壓力、類固醇藥物；明顯過高需排除白血病。","病毒感染、骨髓功能受抑制、化療或部分藥物、自體免疫疾病。"],
+["blood","血液常規 CBC","紅血球","RBC","男 4.5–5.9／女 4.0–5.2 ×10⁶/µL","負責攜帶氧氣的細胞數量。","脫水、高海拔居住、吸菸、真性紅血球增多症。","貧血、失血、營養不足（鐵、B12、葉酸）、慢性病。"],
+["blood","血液常規 CBC","血色素","Hb","男 13.5–17.5／女 12.0–16.0 g/dL","紅血球內攜氧的蛋白質，是判斷貧血最直接的指標。","脫水、慢性缺氧（肺病、吸菸）、紅血球增多症。","各類貧血：缺鐵、月經量大、腸胃出血、地中海型貧血。"],
+["blood","血液常規 CBC","血球容積比","Hct","男 41–53／女 36–46 %","紅血球佔全血體積的比例，趨勢通常與血色素一致。","脫水、紅血球增多。","貧血、失血、體液過多。"],
+["blood","血液常規 CBC","平均紅血球體積","MCV","80–100 fL","紅血球的平均大小，用來推測貧血的原因。","維生素 B12 或葉酸缺乏、酗酒、肝病。","缺鐵性貧血、地中海型貧血（台灣常見帶因者）。"],
+["blood","血液常規 CBC","血小板","PLT","150–400 ×10³/µL","參與止血與凝血的細胞碎片。","缺鐵、發炎、感染後反應、骨髓增生性疾病。","容易瘀青、出血；見於病毒感染（如登革熱）、肝硬化、免疫性血小板低下。"],
+["blood","血液常規 CBC","白血球分類","DC","嗜中性 40–75%｜淋巴球 20–45%","將白血球依種類細分，幫助判斷感染型態。","嗜中性球高多為細菌感染；淋巴球高多為病毒感染；嗜酸性球高見於過敏或寄生蟲。","嗜中性球過低時抵抗力差，容易感染。"],
+
+["blood","血糖","空腹血糖","AC Sugar","70–99 mg/dL","禁食 8 小時後的血中葡萄糖濃度。","100–125 為糖尿病前期，≥126（兩次）可診斷糖尿病。","低於 70 為低血糖，可能心悸、冒冷汗；常見於降血糖藥物過量。"],
+["blood","血糖","糖化血色素","HbA1c","< 5.7 %","反映過去 2–3 個月的平均血糖，不需空腹。","5.7–6.4% 為糖尿病前期，≥6.5% 達糖尿病標準。","通常無臨床意義；失血或溶血時可能假性偏低。"],
+
+["blood","血脂","總膽固醇","T-CHO","< 200 mg/dL","血中膽固醇總量，包含好與壞的膽固醇。","動脈硬化、心血管疾病風險上升；甲狀腺低下、腎病症候群也會升高。","營養不良、甲狀腺亢進、肝功能不佳。"],
+["blood","血脂","三酸甘油酯","TG","< 150 mg/dL","主要來自飲食中的油脂與糖分，受最近一餐影響大。","飲食油膩、甜食、飲酒、肥胖、糖尿病；> 500 有急性胰臟炎風險。","通常無需擔心。"],
+["blood","血脂","高密度脂蛋白膽固醇","HDL-C","男 > 40／女 > 50 mg/dL","俗稱「好的膽固醇」，把血管中的膽固醇帶回肝臟。","一般代表心血管保護作用較佳。","心血管風險增加；缺乏運動、吸菸、肥胖會讓它下降。"],
+["blood","血脂","低密度脂蛋白膽固醇","LDL-C","< 130 mg/dL（心血管高風險者目標更低）","俗稱「壞的膽固醇」，容易堆積在血管壁形成斑塊。","動脈粥狀硬化、中風、心肌梗塞風險上升。","通常無需擔心。"],
+
+["blood","肝膽功能","天門冬胺酸轉胺酶","AST / GOT","< 40 U/L","存在於肝臟、心臟、肌肉中的酵素，細胞受損時釋放入血。","肝炎、脂肪肝、飲酒；劇烈運動或肌肉受傷也會升高。","無特別臨床意義。"],
+["blood","肝膽功能","丙胺酸轉胺酶","ALT / GPT","< 40 U/L","主要存在於肝細胞，是判斷肝臟發炎最常用的指標。","病毒性肝炎、脂肪肝、藥物性肝損傷、酒精。","無特別臨床意義。"],
+["blood","肝膽功能","γ-麩胺醯轉移酶","γ-GT","男 < 61／女 < 36 U/L","與膽道及酒精代謝相關的酵素。","長期飲酒、膽道阻塞、脂肪肝、部分藥物。","無特別臨床意義。"],
+["blood","肝膽功能","鹼性磷酸酶","ALP","40–130 U/L","存在於肝膽與骨骼。","膽道阻塞、骨骼疾病；兒童、青少年成長期與孕婦會生理性偏高。","營養不良、鋅缺乏（少見）。"],
+["blood","肝膽功能","總膽紅素","T-Bil","0.2–1.2 mg/dL","紅血球分解後的產物，由肝臟處理後經膽汁排出。","黃疸：肝炎、膽道阻塞、溶血；吉伯特氏症候群為良性偏高。","無特別臨床意義。"],
+["blood","肝膽功能","白蛋白","ALB","3.5–5.0 g/dL","由肝臟製造，維持血管內水分與運送物質。","多為脫水。","營養不良、肝硬化、腎病症候群（從尿中流失），可能出現水腫。"],
+
+["blood","腎功能與尿酸","尿素氮","BUN","7–20 mg/dL","蛋白質代謝的廢物，由腎臟排出。","腎功能下降、脫水、高蛋白飲食、腸胃道出血。","低蛋白飲食、肝功能不佳、懷孕。"],
+["blood","腎功能與尿酸","肌酸酐","Cr","男 0.7–1.3／女 0.6–1.1 mg/dL","肌肉代謝產生的廢物，是評估腎功能的核心指標。","腎功能下降；肌肉量大或剛吃大量肉類也會略高。","肌肉量少、高齡、懷孕。"],
+["blood","腎功能與尿酸","腎絲球過濾率","eGFR","≥ 90 mL/min/1.73m²","以肌酸酐、年齡、性別推算的腎臟過濾能力，用來判定慢性腎臟病分期。","—","60 以下持續 3 個月為慢性腎臟病第 3 期以上，需追蹤與控制血壓、血糖。"],
+["blood","腎功能與尿酸","尿酸","UA","男 3.5–7.2／女 2.6–6.0 mg/dL","普林代謝的最終產物。","痛風、腎結石風險；與海鮮、內臟、啤酒、含糖飲料攝取有關。","少見，可能與藥物或腎小管疾病有關。"],
+
+["blood","甲狀腺","甲狀腺刺激素","TSH","0.4–4.0 µIU/mL","腦下垂體分泌，調控甲狀腺，是篩檢甲狀腺功能的首選。","甲狀腺功能低下：怕冷、疲倦、體重增加、便祕。","甲狀腺功能亢進：心悸、手抖、怕熱、體重下降。"],
+["blood","甲狀腺","游離甲狀腺素","Free T4","0.8–1.8 ng/dL","真正發揮作用的甲狀腺荷爾蒙。","甲狀腺功能亢進（如葛瑞夫茲病）。","甲狀腺功能低下（如橋本氏甲狀腺炎）。"],
+
+["blood","電解質與發炎","鈉","Na","136–145 mmol/L","維持體液平衡與神經功能的主要電解質。","脫水、水分攝取不足。","喝水過多、利尿劑、嘔吐腹瀉、部分內分泌疾病；嚴重時意識混亂。"],
+["blood","電解質與發炎","鉀","K","3.5–5.1 mmol/L","影響心臟與肌肉收縮，過高或過低都可能造成心律不整。","腎功能不佳、部分降血壓藥；抽血溶血會造成假性偏高。","嘔吐、腹瀉、利尿劑；可能肌肉無力、抽筋。"],
+["blood","電解質與發炎","C 反應蛋白","CRP","< 0.5 mg/dL","肝臟在身體發炎時大量製造的蛋白質，反應快速。","細菌感染、組織損傷、自體免疫疾病發作；數值越高通常發炎越明顯。","代表目前沒有明顯發炎。"],
+
+["blood","腫瘤標記與肝炎","甲型胎兒蛋白","AFP","< 20 ng/mL","肝癌篩檢的常用指標，B、C 型肝炎帶原者建議定期追蹤。","肝癌、生殖細胞腫瘤；肝炎活動期與懷孕也會升高。","—"],
+["blood","腫瘤標記與肝炎","癌胚抗原","CEA","< 5 ng/mL（吸菸者可略高）","與大腸直腸癌等消化道腫瘤相關，多用於治療後追蹤。","大腸癌、肺癌等；吸菸、發炎性腸病也會輕度升高。","—"],
+["blood","腫瘤標記與肝炎","攝護腺特異抗原","PSA","< 4 ng/mL（男性）","攝護腺分泌的蛋白質，用於攝護腺癌篩檢。","攝護腺癌、攝護腺肥大、攝護腺炎；騎車或檢查後可能暫時上升。","—"],
+["blood","腫瘤標記與肝炎","B 型肝炎表面抗原","HBsAg","陰性","判斷是否為 B 型肝炎帶原者。","陽性：帶原或感染中，需定期追蹤肝功能與腹部超音波。","陰性：未感染；可再搭配 Anti-HBs 確認是否有抗體。"],
+["blood","腫瘤標記與肝炎","C 型肝炎抗體","Anti-HCV","陰性","篩檢是否曾感染 C 型肝炎。","陽性：曾感染或感染中，需加驗病毒量；現有口服藥治癒率很高。","陰性：未感染。"],
+
+["urine","物理性狀","顏色與外觀","Color / Turbidity","淡黃色、清澈","尿液顏色受喝水量、飲食與藥物影響。","深黃：喝水少；茶色：肝膽問題或肌肉溶解；紅色：血尿；混濁：感染或結晶。","接近無色：喝水量多，通常無礙。"],
+["urine","物理性狀","比重","SG","1.005–1.030","反映尿液濃縮程度與腎臟濃縮功能。","喝水少、脫水、尿中有糖或蛋白。","喝水多、利尿劑、腎臟濃縮功能不佳、尿崩症。"],
+["urine","物理性狀","酸鹼值","pH","4.5–8.0","受飲食影響大：吃肉偏酸，蔬果偏鹼。","泌尿道感染（部分細菌）、素食；與某些結石有關。","高蛋白飲食、痛風、糖尿病酮酸中毒。"],
+
+["urine","化學檢查（試紙）","尿蛋白","PRO","陰性","正常腎臟幾乎不讓蛋白質漏到尿中。","腎臟疾病、糖尿病或高血壓腎病變；發燒、劇烈運動後可能暫時出現。","陰性為正常。"],
+["urine","化學檢查（試紙）","尿糖","GLU","陰性","血糖超過腎臟回收能力（約 180 mg/dL）時，糖會出現在尿中。","血糖控制不佳、糖尿病；服用 SGLT2 抑制劑類降血糖藥會刻意讓尿糖陽性。","陰性為正常。"],
+["urine","化學檢查（試紙）","潛血","OB","陰性","偵測尿中是否有肉眼看不到的血液。","泌尿道結石、感染、腎臟疾病、泌尿道腫瘤；生理期會造成干擾。","陰性為正常。"],
+["urine","化學檢查（試紙）","酮體","KET","陰性","身體缺乏醣類、改燃燒脂肪時產生。","飢餓、極低醣飲食、嘔吐；糖尿病患者出現需警覺酮酸中毒。","陰性為正常。"],
+["urine","化學檢查（試紙）","白血球酯酶","LEU","陰性","間接偵測尿中白血球，提示發炎。","泌尿道感染（膀胱炎、腎盂腎炎）。","陰性為正常。"],
+["urine","化學檢查（試紙）","亞硝酸鹽","NIT","陰性","部分細菌會把硝酸鹽轉成亞硝酸鹽。","陽性強烈提示細菌性泌尿道感染。","陰性不能完全排除感染。"],
+["urine","化學檢查（試紙）","膽紅素／尿膽素原","BIL / URO","BIL 陰性｜URO 0.1–1.0 EU/dL","與肝臟和膽道代謝有關。","膽紅素陽性：肝炎、膽道阻塞；尿膽素原高：溶血、肝病。","尿膽素原過低：膽道完全阻塞（少見）。"],
+["urine","化學檢查（試紙）","微量白蛋白／肌酸酐比","UACR","< 30 mg/g","比一般尿蛋白更敏感，是糖尿病腎病變早期篩檢指標。","30–300 為微量白蛋白尿，> 300 為明顯蛋白尿，代表腎臟已受損。","—"],
+
+["urine","尿沉渣（顯微鏡）","紅血球","RBC","0–2 /HPF","以顯微鏡直接計數尿中紅血球。","結石、感染、腎絲球疾病、泌尿道腫瘤；年長者無痛性血尿需進一步檢查。","—"],
+["urine","尿沉渣（顯微鏡）","白血球","WBC","0–5 /HPF","尿中的白血球數量。","泌尿道感染、間質性腎炎；女性採檢不當也可能偏高。","—"],
+["urine","尿沉渣（顯微鏡）","上皮細胞","Epithelial cell","少量","泌尿道內壁脫落的細胞。","鱗狀上皮多表示採檢時受汙染，建議重新採中段尿；腎小管上皮多需注意腎臟損傷。","—"],
+["urine","尿沉渣（顯微鏡）","圓柱體","Cast","透明圓柱 0–2 /LPF","在腎小管中形成的蛋白質柱狀物，可指出問題位置在腎臟。","紅血球圓柱：腎絲球腎炎；白血球圓柱：腎盂腎炎；顆粒圓柱：腎小管損傷。","—"],
+["urine","尿沉渣（顯微鏡）","結晶","Crystal","少量或無","尿中礦物質析出形成的結晶。","尿酸、草酸鈣結晶大量出現時，與結石風險有關；多喝水可改善。","—"],
+
+["stool","一般檢查","外觀與性狀","Appearance","黃褐色、成形軟便","顏色與形狀可提供腸胃道的初步線索。","黑色柏油便：上消化道出血；鮮紅：痔瘡或下消化道出血；灰白：膽道阻塞；水便：腸炎。","—"],
+["stool","一般檢查","糞便潛血（免疫法）","FIT","陰性","以抗體偵測人類血紅素，不受飲食影響。國健署補助 50–74 歲每 2 年一次。","陽性：可能是大腸息肉、大腸癌、痔瘡或腸炎，務必安排大腸鏡檢查。","陰性：目前無明顯出血，仍應依建議定期篩檢。"],
+["stool","一般檢查","白血球／紅血球","WBC / RBC","未發現","顯微鏡下觀察糞便中的血球。","白血球多：細菌性腸炎（如沙門氏菌、志賀氏菌）、發炎性腸病；紅血球：腸道出血。","—"],
+["stool","一般檢查","脂肪","Fat","少量","評估脂肪是否被正常消化吸收。","胰臟功能不足、膽汁分泌不足、吸收不良，糞便常油亮、惡臭、浮在水面。","—"],
+
+["stool","感染與寄生蟲","寄生蟲及蟲卵","Ova & Parasite","未發現","顯微鏡檢查蛔蟲、鉤蟲、梨形鞭毛蟲、阿米巴等。","發現蟲卵或原蟲：需依種類投予驅蟲或抗原蟲藥物，家人可能需一起檢查。","—"],
+["stool","感染與寄生蟲","蟯蟲檢查","Pinworm","陰性","以透明膠片在清晨起床前黏貼肛門口採檢，常見於學齡兒童。","陽性：肛門搔癢的常見原因，全家應同時治療並清洗寢具。","—"],
+["stool","感染與寄生蟲","幽門螺旋桿菌抗原","H. pylori Ag","陰性","偵測胃中是否有幽門桿菌，也可用於除菌後追蹤。","陽性：與胃炎、胃潰瘍、胃癌相關，建議接受除菌治療。","陰性：目前未感染或已成功除菌。"],
+["stool","感染與寄生蟲","輪狀／諾羅病毒抗原","Rota / Noro Ag","陰性","秋冬季常見的病毒性腸胃炎快速檢測。","陽性：病毒性腸胃炎，注意補充水分與電解質，並勤洗手避免傳染。","—"]
+];
+
+const list=document.getElementById("list"),empty=document.getElementById("empty"),search=document.getElementById("search");
+let cat="all";
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  const q=search.value.trim().toLowerCase();
+  let html="",n=0;
+  for(const k of Object.keys(CATS)){
+    if(cat!=="all"&&cat!==k)continue;
+    const rows=D.filter(r=>r[0]===k&&(!q||r.join(" ").toLowerCase().includes(q)));
+    if(!rows.length)continue;
+    n+=rows.length;
+    const groups=[...new Set(rows.map(r=>r[1]))];
+    html+=`<section class="sec wrap" style="--c:var(--${k});--tint:var(--tint-${k})"><div class="sec-head"><h2>${CATS[k].name}</h2><span class="code">${CATS[k].code} · ${rows.length} 項</span><p>${CATS[k].desc}</p></div>`;
+    for(const g of groups){
+      html+=`<div class="group"><h3>${esc(g)}</h3><div class="items">`;
+      for(const r of rows.filter(r=>r[1]===g)){
+        const hi=r[6]&&r[6]!=="—"?`<dt class="up">↑ 偏高</dt><dd>${esc(r[6])}</dd>`:"";
+        const lo=r[7]&&r[7]!=="—"?`<dt class="down">↓ 偏低</dt><dd>${esc(r[7])}</dd>`:"";
+        const label=/陰性|未發現|少量|淡黃/.test(r[4])?"正常":"參考值";
+        html+=`<article class="item"><h4>${esc(r[2])}<span class="abbr">${esc(r[3])}</span></h4><span class="ref"><b>${label}</b>${esc(r[4])}</span><p>${esc(r[5])}</p><dl class="dir">${hi}${lo}</dl></article>`;
+      }
+      html+=`</div></div>`;
+    }
+    html+=`</section>`;
+  }
+  list.innerHTML=html;empty.hidden=n>0;
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+  cat=b.dataset.cat;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",t===b));
+  render();
+}));
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
